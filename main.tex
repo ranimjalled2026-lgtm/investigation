@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+
+\title{investigation}
+\author{Ranim jalled}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+Le 15 décembre 2026, une alerte de securité majeure a ete déclenchée au sein du Centre de Recherche 17 à 02h17 quatre invités étaient présents dans l'établissement au moment de  Lincident. L objectif de cette enquete est d'analyser les dossiers du personnel, les relevés biometriques et médicaux, ainsi que les journaux de sécurité afin d'identifier lequel des quatre sujets nest pas humain
+\section{Dossier des suspects et observations visuelles}
+Les quatre individus enregistres dans le registre temporaire ont été photographies
+La Figure~\ref{fig:suspects} présente les portraits des quatre invités récupérés dans les dossiers de preuves
+\begin{figure}[htbp]
+\centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../evidence/guest_1.png}
+        \caption{Guest 1 (Daniel Mercer)}
+        \label{fig:g1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../evidence/guest_2.png}
+        \caption{Guest 2 (Elena Moretti)}
+        \label{fig:g2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../evidence/guest_3.png}
+        \caption{Guest 3 (Adrian Cole)}
+        \label{fig:g3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../evidence/guest_4.png}
+        \caption{Guest 4 (Claire Bennett)}
+        \label{fig:g4}
+    \end{subfigure}
+    \caption{Photographies des quatre invités présents lors de l'incident de sécurité.}
+    \label{fig:suspects}
+\end{figure}
+Le croisement entre le registre des invités et les photographies de la Figure~\ref{fig:suspects} révèle les profils et observations suivantes :
+\begin{itemize}[itemsep=10pt]
+    \item \textbf{Guest 1 (Daniel Mercer, 29 ans) :} Ingénieur en mécanique britannique arrivé à 00h48. il s'est montré tendu lors de l interrogatoire. \textit{Observation critique :} bien que enregistré sous un nom masculin, la photographie (\ref{fig:g1}) montre une femme,donc les noms peuvent etre trompeurs
+    \item \textbf{Guest 2 (Elena Moretti, 32 ans) :} Chercheuse médicale italienne arrivée à 00h53. elle s'est montrée très émotive. Comme pour le premier sujet, il y a une inversion entre le nom féminin et la photographie (\ref{fig:g2}) représentant un homme.
+    \item \textbf{Guest 3 (Adrian Cole, 27 ans) :} Analyste de données canadien arrivé à 01h06 pour un audit système. Il est resté anormalement calme durant l'interrogatoire, ses antécédents professionnels ne sont que partiellement vérifiés et plusieurs sections de son dossier d'accès sont manquantes.
+    \item \textbf{Guest 4 (Claire Bennett, 41 ans) :} Consultante juridique française arrivée à 01h14. elle a pleinement coopéré avec la sécurité et ses documents sont en règle.
+    \end{itemize}
+    \section{Analyse des données médicales}
+Tous les invités ont subi un examen médical complet à l'unité médicale B après l'incident les constantes physiologiques mesurées sont synthétisées dans le tableau~\ref{tab:medical}
+Pour évaluer les anomalies physiologiques, nous calculons l'Indice de Déviation Biologique ($B$), défini par la formule suivante :
+\begin{equation}
+B = 10|T - 37|+|P - 80|
+    \label{eq:bdi}
+\end{equation}
+où $T$ represente la température corporelle en degres Celsius (°C) et $P$ le pouls au repos en battements par minute 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Relevés médicaux des invités et Indice de Déviation Biologique (B).}
+    \label{tab:medical}
+    \begin{tabular}{lccccc}
+        \toprule
+        Sujet & Temp. (T) & Pouls (P) & Oxygène & Tension & Indice B \\
+        \midrule
+        Guest 1 (D. Mercer) & 36,8 °C & 82 bpm & 98\% & 124/79 & 4 \\
+        Guest 2 (E. Moretti) & 37,1 °C & 91 bpm & 97\% & 131/84 & 12 \\
+        Guest 3 (A. Cole) & 35,6 °C & 48 bpm & 100\% & 109/68 & 46 \\
+        Guest 4 (C. Bennett) & 36,7 °C & 76 bpm & 99\% & 118/74 & 7 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+Les détails du calcul pour chaque invité à partir de l equation~(\ref{eq:bdi}) sont les suivants :
+\begin{itemize}
+    \item \textbf{Guest 1 :} $B_1 = 10|36,8 - 37| + |82 - 80| = 10(0,2) + 2 = 4$
+    \item \textbf{Guest 2 :} $B_2 = 10|37,1 - 37| + |91 - 80| = 10(0,1) + 11 = 12$
+    \item \textbf{Guest 3 :} $B_3 = 10|35,6 - 37| + |48 - 80| = 10(1,4) + 32 = 46$
+    \item \textbf{Guest 4 :} $B_4 = 10|36,7 - 37| + |76 - 80| = 10(0,3) + 4 = 7$
+\end{itemize}
+Comme le montre le Tableau~\ref{tab:medical}, les Guests 1, 2 et 4 présentent des valeurs normales ou légèrement affectées par le stress . En revanche, \textbf{Guest 3} affiche un indice critique de B = 46, causé par une temperature corporelle anormalement basse (35,6 °C) et un rythme cardiaque très lent (48 bpm), bien en decu des normes humaines (36,5--37,5 °C et 60--100 bpm). Malgré des mesures répetees deux fois avec des résultats identiques, le sujet n'a manifesté aucun symptome d'hypothermie ou de fatigue
+\section{Examen des journaux de sécurité et de l archive}
+L'analyse chronologique du journal d accès (\texttt{access\_log.txt}) et des données récupérées de l'archive (\texttt{archive\_log.txt}) met en lumière une séquence d'événements critiques :
+\begin{enumerate}
+    \item \textbf{00h48 -- 01h42 :} Tous les invités entrent dans le batiment et se rendent dans leurs zones autorisées respectives (Aile Médicale B pour Guest 2, Couloir Technique C pour Guest 1, Salle de Conférence 3 pour Guest 4).
+    \item \textbf{01h51 -- 01h52 :} \textbf{Guest 3} effectue deux tentatives d'accès non autorisées au \textbf{Laboratoire Secteur D}.
+    \item \textbf{01h53 -- 01h54 :} Le système lance une vérification biométrique au Secteur D, qui échoue immédiatement. La note système précise que cet échec peut résulter de \textit{caractéristiques biologiques non concordantes}.
+    \item \textbf{01h55 -- 02h04 :} Une dérogation manuelle est demandée, le flux vidéo du Secteur D est interrompu (confirmé par la perte de synchronisation de la caméra et la corruption d'image mentionnées dans l'archive) et le badge de Guest 3 est détecté près de la sortie du Secteur D à 02h01.
+    \item \textbf{02h09 -- 02h17 :} Les Guests 1, 2 et 4 retournent dans le hall principal. \textbf{Guest 3 ne réapparaît pas} avant le déclenchement de l'alerte de sécurité à 02h17.
+\end{enumerate}
+\section{Conclusion}
+En croisant l'ensemble des preuves recueillies, nous concluons avec certitude que le sujet non-humain est \textbf{Guest 3 (Adrian Cole)}. Cette conclusion repose sur trois éléments convergents issus de sources distinctes :
+\begin{itemize}
+    \item \textbf{Preuve médicale (Tableau~\ref{tab:medical}) :} Son Indice de Deviation Biologique atteint $B = 46$, révélant une physiologie incompatible avec un être humain éveillé et asymptomatique ($35,6\,^\circ\text{C}$ et $48\text{ bpm}$).
+    \item \textbf{Preuve biométrique (\texttt{access\_log.txt}) :} Le scanner biométrique du Laboratoire Secteur D a rejete son accès en raison de caractéristiques biologiques non reconnues.
+    \item \textbf{Preuve comportementale et numérique (\texttt{guest\_profiles.txt} et \texttt{archive\_log.txt}) :} Son calme plat face a la crise, la corruption ciblée des caméras lors de son passage au Secteur D et son absence de retour dans le hall principal confirment son implication directe dans l'incident.
+\end{itemize}
+
+\end{document}
